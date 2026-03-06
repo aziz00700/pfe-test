@@ -1,0 +1,2 @@
+package systeo.mstierscontact.domain;
+

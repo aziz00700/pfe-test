@@ -1,0 +1,24 @@
+<p><a routerLink="/tiers/add">Ajouter un tiers</a></p>
+<table>
+  <thead>
+    <tr>
+      <th>Code</th>
+      <th>Nom</th>
+      <th>Type</th>
+      <th>Statut</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let tier of tiers">
+      <td>{{ tier.code }}</td>
+      <td>{{ tier.companyName }}</td>
+      <td>{{ tier.type }}</td>
+      <td>{{ tier.statut }}</td>
+      <td>
+        <button type="button" (click)="onEdit(tier)">Modifier</button>
+        <button type="button" (click)="onDelete(tier)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
