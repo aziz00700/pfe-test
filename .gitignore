@@ -1,0 +1,27 @@
+# Backups
+/frontend_backup*
+
+# Node / Angular (Frontend)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/tmp/
+frontend/out-tsc/
+frontend/npm-debug.log
+frontend/yarn-error.log
+
+# Maven / Spring Boot (Backend)
+backend-contact/target/
+backend-contact/*.log
+backend-contact/.idea/
+backend-contact/*.iml
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# System
+.DS_Store
+Thumbs.db

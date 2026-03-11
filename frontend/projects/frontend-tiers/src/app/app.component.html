@@ -1,0 +1,113 @@
+<div class="card">
+    <div class="flex justify-content-between align-items-center mb-4">
+        <h2 class="m-0">Gestion des Tiers</h2>
+        <p-button label="Nouveau Tiers" icon="pi pi-plus" (onClick)="openNew()"></p-button>
+    </div>
+
+    <p-table
+        [value]="tiers"
+        [loading]="loading"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        styleClass="p-datatable-striped p-datatable-gridlines"
+        responsiveLayout="scroll">
+
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Code</th>
+                <th>Raison Sociale</th>
+                <th>Type</th>
+                <th>SIRET</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-tier>
+            <tr>
+                <td><strong>{{tier.code}}</strong></td>
+                <td>{{tier.raisonSociale}}</td>
+                <td>
+                    <span class="type-badge type-{{tier.typeTiers?.toLowerCase()}}">
+                        {{tier.typeTiers}}
+                    </span>
+                </td>
+                <td>{{tier.siret || '—'}}</td>
+                <td>
+                    <span class="statut-badge statut-{{tier.statut?.toLowerCase()}}">
+                        {{tier.statut}}
+                    </span>
+                </td>
+                <td>
+                    <p-button icon="pi pi-pencil" severity="secondary" [rounded]="true" [text]="true" (onClick)="openEdit(tier)" class="mr-1"></p-button>
+                    <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [text]="true" (onClick)="confirmDelete(tier)"></p-button>
+                </td>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="6" class="text-center p-4">
+                    <i class="pi pi-inbox text-3xl text-400 mb-2 block"></i>
+                    Aucun tiers trouvé.
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<!-- Dialog Création / Édition -->
+<p-dialog
+    [(visible)]="displayDialog"
+    [header]="isEditing ? 'Modifier le Tiers' : 'Nouveau Tiers'"
+    [modal]="true"
+    [style]="{ width: '550px' }"
+    [draggable]="false">
+
+    <div class="form-grid">
+        <div class="form-field">
+            <label for="code">Code <span class="required">*</span></label>
+            <input pInputText id="code" [(ngModel)]="selectedTiers.code" [disabled]="isEditing" placeholder="EX: CLIENT001" />
+        </div>
+
+        <div class="form-field">
+            <label for="raisonSociale">Raison Sociale <span class="required">*</span></label>
+            <input pInputText id="raisonSociale" [(ngModel)]="selectedTiers.raisonSociale" placeholder="Nom de l'entreprise" />
+        </div>
+
+        <div class="form-field">
+            <label for="typeTiers">Type <span class="required">*</span></label>
+            <p-select
+                id="typeTiers"
+                [(ngModel)]="selectedTiers.typeTiers"
+                [options]="typeOptions"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Sélectionner un type">
+            </p-select>
+        </div>
+
+        <div class="form-field">
+            <label for="statut">Statut <span class="required">*</span></label>
+            <p-select
+                id="statut"
+                [(ngModel)]="selectedTiers.statut"
+                [options]="statutOptions"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Sélectionner un statut">
+            </p-select>
+        </div>
+
+        <div class="form-field full-width">
+            <label for="siret">SIRET</label>
+            <input pInputText id="siret" [(ngModel)]="selectedTiers.siret" placeholder="14 chiffres (optionnel)" />
+        </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+        <p-button label="Annuler" severity="secondary" [outlined]="true" (onClick)="displayDialog = false"></p-button>
+        <p-button [label]="isEditing ? 'Mettre à jour' : 'Créer'" icon="pi pi-check" (onClick)="saveTiers()"></p-button>
+    </ng-template>
+</p-dialog>

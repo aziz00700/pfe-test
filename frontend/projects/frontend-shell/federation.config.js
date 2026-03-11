@@ -1,0 +1,12 @@
+const { withNativeFederation, shareAll } = require('@angular-architects/native-federation/config');
+
+module.exports = withNativeFederation({
+  name: 'frontend-shell',
+
+  shared: {
+    ...shareAll(
+      { singleton: true, strictVersion: true, requiredVersion: 'auto' },
+      ['@primeng/themes', '@primeuix']
+    ),
+  },
+});

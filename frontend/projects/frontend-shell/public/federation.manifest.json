@@ -1,0 +1,4 @@
+{
+	"frontend-tiers": "http://localhost:4201/remoteEntry.json",
+	"frontend-contact": "http://localhost:4202/remoteEntry.json"
+}

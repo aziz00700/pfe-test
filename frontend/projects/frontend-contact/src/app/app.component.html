@@ -1,0 +1,130 @@
+<div class="card">
+    <div class="flex justify-content-between align-items-center mb-4">
+        <h2 class="m-0">Gestion des Contacts</h2>
+        <p-button label="Nouveau Contact" icon="pi pi-plus" (onClick)="openNew()"></p-button>
+    </div>
+
+    <p-table
+        [value]="contacts"
+        [loading]="loading"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        styleClass="p-datatable-striped p-datatable-gridlines"
+        responsiveLayout="scroll">
+
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nom Complet</th>
+                <th>Email</th>
+                <th>Poste</th>
+                <th>Tiers Associé</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-contact>
+            <tr>
+                <td><strong>{{contact.firstName}} {{contact.lastName}}</strong></td>
+                <td>{{contact.email}}</td>
+                <td>{{contact.jobTitle || '—'}}</td>
+                <td>
+                    <span class="tiers-tag">
+                        {{contact.tiers?.raisonSociale || '—'}}
+                    </span>
+                </td>
+                <td>
+                    <span class="statut-badge statut-{{contact.statut?.toLowerCase()}}">
+                        {{contact.statut}}
+                    </span>
+                </td>
+                <td>
+                    <p-button icon="pi pi-pencil" severity="secondary" [rounded]="true" [text]="true" (onClick)="openEdit(contact)" class="mr-1"></p-button>
+                    <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [text]="true" (onClick)="confirmDelete(contact)"></p-button>
+                </td>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="6" class="text-center p-4">
+                    <i class="pi pi-users text-3xl text-400 mb-2 block"></i>
+                    Aucun contact trouvé.
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<!-- Dialog Création / Édition -->
+<p-dialog
+    [(visible)]="displayDialog"
+    [header]="isEditing ? 'Modifier le Contact' : 'Nouveau Contact'"
+    [modal]="true"
+    [style]="{ width: '600px' }"
+    [draggable]="false">
+
+    <div class="form-grid">
+        <div class="form-field">
+            <label for="firstName">Prénom <span class="required">*</span></label>
+            <input pInputText id="firstName" [(ngModel)]="selectedContact.firstName" placeholder="EX: Jean" />
+        </div>
+
+        <div class="form-field">
+            <label for="lastName">Nom <span class="required">*</span></label>
+            <input pInputText id="lastName" [(ngModel)]="selectedContact.lastName" placeholder="EX: Dupont" />
+        </div>
+
+        <div class="form-field">
+            <label for="email">Email <span class="required">*</span></label>
+            <input pInputText id="email" [(ngModel)]="selectedContact.email" placeholder="jean.dupont@example.com" />
+        </div>
+
+        <div class="form-field">
+            <label for="jobTitle">Poste</label>
+            <input pInputText id="jobTitle" [(ngModel)]="selectedContact.jobTitle" placeholder="EX: Directeur" />
+        </div>
+
+        <div class="form-field">
+            <label for="mobilePhone">Mobile</label>
+            <input pInputText id="mobilePhone" [(ngModel)]="selectedContact.mobilePhone" placeholder="06..." />
+        </div>
+
+        <div class="form-field">
+            <label for="workPhone">Bureau</label>
+            <input pInputText id="workPhone" [(ngModel)]="selectedContact.workPhone" placeholder="01..." />
+        </div>
+
+        <div class="form-field">
+            <label for="statut">Statut</label>
+            <p-select
+                id="statut"
+                [(ngModel)]="selectedContact.statut"
+                [options]="statutOptions"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Sélectionner un statut">
+            </p-select>
+        </div>
+
+        <div class="form-field">
+            <label for="tiers">Tiers Associé <span class="required">*</span></label>
+            <p-select
+                id="tiers"
+                [(ngModel)]="selectedContact.tiers!.id"
+                [options]="tiersList"
+                optionLabel="raisonSociale"
+                optionValue="id"
+                [filter]="true"
+                filterBy="raisonSociale"
+                placeholder="Sélectionner un tiers">
+            </p-select>
+        </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+        <p-button label="Annuler" severity="secondary" [outlined]="true" (onClick)="displayDialog = false"></p-button>
+        <p-button [label]="isEditing ? 'Mettre à jour' : 'Créer'" icon="pi pi-check" (onClick)="saveContact()"></p-button>
+    </ng-template>
+</p-dialog>

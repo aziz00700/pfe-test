@@ -1,0 +1,61 @@
+:host {
+  display: block;
+  padding: 1.5rem;
+}
+
+.card {
+  background: var(--surface-card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  padding: 0.5rem 0;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+}
+
+.required {
+  color: #e53e3e;
+}
+
+input.p-inputtext,
+p-select {
+  width: 100%;
+}
+
+.statut-badge, .type-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.statut-actif { background: #c6f6d5; color: #276749; }
+.statut-inactif { background: #fed7d7; color: #9b2c2c; }
+.statut-suspendu { background: #fefcbf; color: #7b6c00; }
+
+.type-client { background: #bee3f8; color: #2a69ac; }
+.type-fournisseur { background: #e9d8fd; color: #6b46c1; }
+.type-prospect { background: #feebc8; color: #c05621; }
+.type-partenaire { background: #c6f6d5; color: #276749; }
