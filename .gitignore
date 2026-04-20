@@ -1,26 +1,18 @@
-# Backups
-/frontend_backup*
+# ISLEM Project Ignored Folders
+islem/frontend/node_modules/
+islem/frontend/.angular/
+islem/frontend/dist/
+islem/frontend-react-test/node_modules/
 
-# Node / Angular (Frontend)
-frontend/node_modules/
-frontend/dist/
-frontend/.angular/
-frontend/tmp/
-frontend/out-tsc/
-frontend/npm-debug.log
-frontend/yarn-error.log
-
-# Maven / Spring Boot (Backend)
-backend-contact/target/
-backend-contact/*.log
-backend-contact/.idea/
-backend-contact/*.iml
+# Backend targets
+islem/backend-achat/target/
+islem/backend-contact/target/
+islem/backend-document/target/
+islem/backend-vente/target/
 
 # IDEs
 .idea/
 .vscode/
-*.swp
-*.swo
 
 # System
 .DS_Store
